@@ -1,0 +1,120 @@
+// Variables
+$favorite-active-color: #e11d48;
+$favorite-inactive-color: #a1a1aa;
+$border-color: gray;
+$type-bg-color: white;
+$type-text-color: rgb(50, 50, 50);
+$border-radius: 8px;
+$type-border-radius: 12px;
+$box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+// Mixins
+@mixin flex-center($direction: row, $gap: 0) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: $direction;
+  @if $gap > 0 {
+    gap: $gap;
+  }
+}
+
+@mixin button-hover($scale: 1.05, $duration: 0.2s) {
+  transition: transform $duration ease, color $duration ease;
+  
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+@mixin card-style($padding: 10px, $border-width: 2px, $radius: $border-radius) {
+  border: $border-width solid $border-color;
+  padding: $padding;
+  border-radius: $radius;
+  box-shadow: $box-shadow;
+}
+
+.pokemon-card {
+  max-width: 200px;
+  @include card-style();
+  text-align: center;
+  cursor: pointer;
+  @include button-hover(1.02, 0.3s);
+  width: 200px;
+  height: 280px; // Fixed height to prevent layout shifts
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  img {
+    width: 150px;
+    height: 130px;
+    object-fit: contain;
+    flex-shrink: 0; // Prevent image from shrinking
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin: 8px 0;
+    height: 24px; // Fixed height for title
+    line-height: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+  }
+
+  &__favorite {
+    font-size: 2rem;
+    cursor: pointer;
+    margin-left: 8px;
+    @include button-hover(1.1, 0.15s);
+
+    &--active {
+      color: $favorite-active-color;
+    }
+
+    &:not(&--active) {
+      color: $favorite-inactive-color;
+    }
+  }
+
+  &__container-types {
+    @include flex-center(row, 8px);
+    margin: 10px 0;
+    flex-wrap: wrap;
+    min-height: 32px; // Fixed minimum height for types container
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  &__type {
+    background: $type-bg-color;
+    color: $type-text-color;
+    border-radius: $type-border-radius;
+    padding: 3px 8px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    box-shadow: $box-shadow;
+    text-transform: capitalize;
+    border: 1px solid $border-color;
+    @include button-hover(1.05, 0.2s);
+  }
+}
