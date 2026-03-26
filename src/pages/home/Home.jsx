@@ -18,7 +18,7 @@ export default function Home() {
   } = usePokemon();
 
   return (
-    <div>
+    <div className="flex flex-col h-full">
       {error && <p>Error loading pokemons</p>}
       <ControlsBar onSearch={searchPokemon} />
       <PokemonList pokemons={pokemons} loading={loading} />
